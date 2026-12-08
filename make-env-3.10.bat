@@ -1,1 +1,0 @@
-start /MAX cmd /c "cls && title Prepare Environment && py -3.10 -m venv venv310 && cd venv310/Scripts && activate && cd ../.. && python -m pip install --upgrade pip && pip install -r requirements.txt && deactivate && timeout /t 5 /nobreak"

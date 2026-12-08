@@ -10,22 +10,24 @@ from PIL import Image
 
 class Processor:
     def __init__(self) -> None:
-         pass
+        pass
 
     @staticmethod
     def decode_image(data: str) -> np.ndarray:
         return np.array(Image.open(io.BytesIO(data)).convert("RGB"))
 
     @staticmethod
-    def encode_image_to_base64(header: str = "data:image/png;base64", image: np.ndarray = None) -> str:
+    def encode_image_to_base64(
+        header: str = "data:image/png;base64", image: np.ndarray = None
+    ) -> str:
         image = cv2.cvtColor(src=image, code=cv2.COLOR_BGR2RGB)
         _, imageData = cv2.imencode(".png", image)
         imageData = base64.b64encode(imageData)
         imageData = str(imageData).replace("b'", "").replace("'", "")
         imageData = header + "," + imageData
         return imageData
-    
-    @staticmethod  
+
+    @staticmethod
     def write_to_temp(image: np.ndarray, filename) -> None:
         cv2.imwrite(filename, cv2.cvtColor(src=image, code=cv2.COLOR_RGB2BGR))
 
@@ -42,7 +44,8 @@ class Model(object):
         model = onnx.load("static/model.onnx")
         onnx.checker.check_model(model)
         self.ort_session = ort.InferenceSession(
-            "static/model.onnx", providers=["AzureExecutionProvider", "CPUExecutionProvider"]
+            "static/model.onnx",
+            providers=["AzureExecutionProvider", "CPUExecutionProvider"],
         )
 
     async def infer(self, image: np.ndarray) -> np.ndarray:
@@ -63,5 +66,6 @@ class Model(object):
             src=cv2.convertScaleAbs(src=result, alpha=0.2), colormap=cv2.COLORMAP_JET
         )
         return cv2.resize(src=result, dsize=(w, h), interpolation=cv2.INTER_CUBIC)
+
 
 model = Model()

@@ -1,1 +1,0 @@
-start /MAX cmd /k "cls && title CMD-VENV-311 && cd venv311/Scripts && activate && cd ../.."
